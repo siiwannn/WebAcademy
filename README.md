@@ -20,24 +20,6 @@ Saat ini berisi **31 lab** yang tersebar dalam **8 kategori**, dengan fokus pada
 
 ---
 
-## Struktur
-
-```text
-WebAcademy/
-├── API-TESTING/            # Parameter pollution, mass assignment, penemuan endpoint
-├── Business-Logic/         # Celah logika dan bypass autentikasi
-├── GraphQL/                # Query GraphQL dan kebocoran field
-├── Host-Header/            # Serangan host header, cache poisoning, routing SSRF
-├── JWT-Attack/             # Serangan algoritma, kunci, dan header JWT
-├── OAuth/                  # Celah OAuth dan OpenID Connect
-├── SSRF/                   # Dasar SSRF dan teknik bypass
-└── Web-Cache-Deception/    # Teknik cache deception
-```
-
-Setiap direktori berisi writeup dengan struktur seragam: tujuan lab, analisis, eksploitasi, payload, akar masalah, dan perbaikan.
-
----
-
 ## Indeks Catatan
 
 <details>
