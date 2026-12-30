@@ -5,7 +5,7 @@
 
 Arsip catatan belajar dan writeup teknis dari **PortSwigger Web Security Academy**. Setiap catatan mendokumentasikan akar masalah, alasan di balik eksploitasi, payload yang dipakai, dan cara memperbaikinya.
 
-Saat ini berisi **31 lab** yang tersebar dalam **8 kategori**, dengan fokus pada autentikasi, kontrol akses, keamanan API, dan mekanisme caching.
+Saat ini berisi **33 lab** yang tersebar dalam **9 kategori**, dengan fokus pada autentikasi, kontrol akses, keamanan API, dan mekanisme caching.
 
 ---
 
@@ -82,10 +82,11 @@ Catatan pendukung: [Ringkasan JWT](JWT-Attack/jwt-summary.md) · [Penyalahgunaan
 </details>
 
 <details>
-<summary><strong>Server-Side Request Forgery (SSRF)</strong> — 2 lab</summary>
+<summary><strong>Server-Side Request Forgery (SSRF)</strong> — 3 lab</summary>
 
 - [SSRF Dasar terhadap Server Lokal](SSRF/Basic-SSRF-against-the-Local-Server.md)
 - [SSRF dengan Filter Input Berbasis Blacklist](SSRF/SSRF-with-blacklist-based-input-filter.md)
+- [SSRF dengan Filter Input Berbasis Whitelist](SSRF/SSRF-with-whitelist-based-input-filter.md)
 
 </details>
 
@@ -100,6 +101,15 @@ Catatan pendukung: [Ringkasan JWT](JWT-Attack/jwt-summary.md) · [Penyalahgunaan
 <summary><strong>Celah Logika Bisnis</strong> — 1 lab</summary>
 
 - [Bypass Autentikasi melalui Encryption Oracle](Business-Logic/Authentication-bypass-via-encryption-oracle.md)
+
+</details>
+
+---
+
+<details>
+<summary><strong>Cross-Site Request Forgery (CSRF)</strong> — 1 lab</summary>
+
+- [Bypass SameSite Strict via Client-Side Redirect](CSRF/samesite-strict-bypass-client-side-redirect.md)
 
 </details>
 
