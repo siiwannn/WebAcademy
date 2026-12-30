@@ -1,10 +1,14 @@
-# WebAcademy
+# 🛡️ WebAcademy
+
+[![PortSwigger Web Security Academy](https://img.shields.io/badge/PortSwigger-Web%20Security%20Academy-FF6633?logo=portswigger&logoColor=white)](https://portswigger.net/web-security)
+[![License: MIT](https://img.shields.io/badge/Lisensi-MIT-blue.svg)](LICENSE)
+[![Bahasa: Indonesia](https://img.shields.io/badge/Bahasa-Indonesia-red.svg)](#)
 
 Catatan dan writeup [PortSwigger Web Security Academy](https://portswigger.net/web-security), ditulis dalam Bahasa Indonesia.
 
 Setiap catatan membahas satu lab: akar masalahnya, payload yang dipakai, dan yang paling penting — bagaimana pola celah yang sama bisa dicari di target nyata saat bug bounty hunting. Lab-nya diringkas, bagian hunting-nya yang diperdalam.
 
-## Daftar Isi
+## 📑 Daftar Isi
 
 - [Tentang](#tentang)
 - [Kategori](#kategori)
@@ -14,13 +18,13 @@ Setiap catatan membahas satu lab: akar masalahnya, payload yang dipakai, dan yan
 - [Disclaimer](#disclaimer)
 - [Lisensi](#lisensi)
 
-## Tentang
+## 📖 Tentang
 
 Repository ini adalah jurnal belajar keamanan web saya, disusun per kategori kerentanan. Tujuannya dua: jadi referensi pribadi yang gampang dibuka lagi sebelum hunting, dan jadi bahan belajar buat siapa pun yang sedang menekuni web security — terutama yang lebih nyaman membaca dalam Bahasa Indonesia.
 
 Fokusnya di autentikasi dan sesi, kontrol akses, keamanan API, dan kerentanan server-side.
 
-## Kategori
+## 🗂️ Kategori
 
 | Kategori | Topik |
 |---|---|
@@ -34,7 +38,7 @@ Fokusnya di autentikasi dan sesi, kontrol akses, keamanan API, dan kerentanan se
 | [Business Logic](Business-Logic/) | Celah logika bisnis dan alur aplikasi |
 | [CSRF](CSRF/) | SameSite bypass |
 
-## Indeks Writeup
+## 📂 Indeks Writeup
 
 <details>
 <summary><strong>Serangan JWT</strong> — 8 lab</summary>
@@ -125,7 +129,7 @@ Catatan pendukung: [Ringkasan JWT](JWT-Attack/jwt-summary.md) · [Penyalahgunaan
 
 </details>
 
-## Format Writeup
+## 📝 Format Writeup
 
 Setiap writeup mengikuti struktur yang sama:
 
@@ -137,19 +141,19 @@ Setiap writeup mengikuti struktur yang sama:
 | **Hunting** | Langkah mencari celah ini di target nyata |
 | **Checklist** | Ringkasan cepat sebelum report |
 
-## Tools
+## 🧰 Tools
 
 - **Burp Suite** — Repeater, Intruder, Collaborator
 - **Browser DevTools** — inspeksi request dan penyimpanan sisi klien
 - **JWT tooling** — decoding dan signing
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 Catatan ini untuk tujuan belajar dan pengujian yang sah. Gunakan hanya pada sistem yang kamu miliki atau yang secara eksplisit mengizinkan pengujian, seperti lab dan program bug bounty dalam scope-nya.
 
 Koreksi dan diskusi sangat dihargai — silakan buka *issue*.
 
-## Lisensi
+## 📄 Lisensi
 
 Dirilis di bawah [MIT License](LICENSE).
 
