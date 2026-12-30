@@ -5,7 +5,7 @@
 
 Arsip catatan belajar dan writeup teknis dari **PortSwigger Web Security Academy**. Setiap catatan mendokumentasikan akar masalah, alasan di balik eksploitasi, payload yang dipakai, dan cara memperbaikinya.
 
-Saat ini berisi **33 lab** yang tersebar dalam **9 kategori**, dengan fokus pada autentikasi, kontrol akses, keamanan API, dan mekanisme caching.
+Catatan disusun per kategori, dengan fokus pada autentikasi, kontrol akses, keamanan API, dan mekanisme caching — ditulis ulang dari lab menjadi pola yang bisa dipakai saat hunting di target nyata.
 
 ---
 
