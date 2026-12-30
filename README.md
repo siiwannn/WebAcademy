@@ -17,6 +17,16 @@ Setiap catatan ditulis dengan satu tujuan: bukan sekadar menyelesaikan lab, tapi
 
 ---
 
+## Untuk Siapa Catatan Ini?
+
+Catatan ini terbuka untuk siapa pun yang sedang belajar keamanan web — pemula yang baru mulai PortSwigger, mahasiswa, maupun hunter yang ingin mengulang pola tertentu sebelum hunting.
+
+Bahasa yang dipakai Bahasa Indonesia, dengan istilah teknis tetap dalam Bahasa Inggris agar mudah dicocokkan dengan materi aslinya. Kalau ada bagian yang membingungkan atau keliru, silakan buka *issue* — koreksi sangat dihargai.
+
+> Catatan ini untuk tujuan belajar dan pengujian yang sah. Gunakan hanya pada sistem yang kamu miliki atau yang secara eksplisit mengizinkan pengujian, seperti lab dan program bug bounty dalam scope-nya.
+
+---
+
 ## Cara Membaca Catatan Ini
 
 Setiap writeup mengikuti struktur yang sama, supaya gampang dibuka lagi pas hunting:
