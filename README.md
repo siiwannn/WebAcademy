@@ -1,11 +1,33 @@
+<div align="center">
+
 # WebAcademy
+
+### Catatan belajar keamanan web — dari lab, untuk hunting nyata
 
 [![PortSwigger Web Security Academy](https://img.shields.io/badge/PortSwigger-Web%20Security%20Academy-FF6633?logo=portswigger&logoColor=white)](https://portswigger.net/web-security)
 [![License: MIT](https://img.shields.io/badge/Lisensi-MIT-blue.svg)](LICENSE)
 
-Arsip catatan belajar dan writeup teknis dari **PortSwigger Web Security Academy**. Setiap catatan mendokumentasikan akar masalah, alasan di balik eksploitasi, payload yang dipakai, dan cara memperbaikinya.
+</div>
 
-Catatan disusun per kategori, dengan fokus pada autentikasi, kontrol akses, keamanan API, dan mekanisme caching — ditulis ulang dari lab menjadi pola yang bisa dipakai saat hunting di target nyata.
+Arsip catatan belajar dan writeup teknis dari **PortSwigger Web Security Academy**.
+
+Setiap catatan ditulis dengan satu tujuan: bukan sekadar menyelesaikan lab, tapi memahami **akar masalahnya**, **kenapa eksploitasinya bekerja**, dan **bagaimana pola yang sama muncul di target nyata** saat bug bounty hunting.
+
+> Lab adalah tempat latihan. Yang dibawa pulang adalah polanya.
+
+---
+
+## Cara Membaca Catatan Ini
+
+Setiap writeup mengikuti struktur yang sama, supaya gampang dibuka lagi pas hunting:
+
+| Bagian | Isi |
+|---|---|
+| **Inti** | Satu kalimat yang merangkum celahnya |
+| **Lab** | Penyelesaian lab, singkat dan langsung ke payload |
+| **Di dunia nyata** | Bagaimana celah ini muncul di aplikasi beneran, dan kenapa filter aslinya lebih ketat |
+| **Hunting** | Langkah mencari celah ini di target nyata, dari tanda-tanda sampai bukti |
+| **Checklist** | Ringkasan cepat yang bisa dicek ulang sebelum report |
 
 ---
 
@@ -104,8 +126,6 @@ Catatan pendukung: [Ringkasan JWT](JWT-Attack/jwt-summary.md) · [Penyalahgunaan
 
 </details>
 
----
-
 <details>
 <summary><strong>Cross-Site Request Forgery (CSRF)</strong> — 1 lab</summary>
 
@@ -121,10 +141,10 @@ Setiap writeup mengikuti alur yang sama agar mudah dibandingkan dan dipelajari k
 
 1. **Identifikasi** — tentukan titik input dan perilaku aplikasi yang mencurigakan.
 2. **Analisis** — pahami akar masalah dan asumsi yang salah di sisi server.
-3. **Eksploitasi** — susun payload, buktikan dampaknya, dan catat responsnya.
+3. **Pembuktian** — buktikan dampaknya dengan cara paling bersih, utamakan akun dan data milik sendiri.
 4. **Perbaikan** — rumuskan kontrol defensif yang menghilangkan akar masalah.
 
-Penekanan ada pada penalaran dan pola yang dapat dipakai ulang, bukan tangkapan layar langkah demi langkah.
+Penekanan ada pada penalaran dan pola yang dapat dipakai ulang saat hunting, bukan tangkapan layar langkah demi langkah.
 
 ---
 
