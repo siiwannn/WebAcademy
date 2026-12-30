@@ -2,57 +2,43 @@
 
 # WebAcademy
 
-### Catatan belajar keamanan web — dari lab, untuk hunting nyata
+**Web security research notes — PortSwigger labs, rewritten for real-world hunting**
 
 [![PortSwigger Web Security Academy](https://img.shields.io/badge/PortSwigger-Web%20Security%20Academy-FF6633?logo=portswigger&logoColor=white)](https://portswigger.net/web-security)
-[![License: MIT](https://img.shields.io/badge/Lisensi-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Language: ID](https://img.shields.io/badge/Bahasa-Indonesia-red.svg)](#)
 
 </div>
 
-Arsip catatan belajar dan writeup teknis dari **PortSwigger Web Security Academy**.
-
-Setiap catatan ditulis dengan satu tujuan: bukan sekadar menyelesaikan lab, tapi memahami **akar masalahnya**, **kenapa eksploitasinya bekerja**, dan **bagaimana pola yang sama muncul di target nyata** saat bug bounty hunting.
-
-> Lab adalah tempat latihan. Yang dibawa pulang adalah polanya.
-
 ---
 
-## Untuk Siapa Catatan Ini?
+## `~$ whoami`
 
-Catatan ini terbuka untuk siapa pun yang sedang belajar keamanan web — pemula yang baru mulai PortSwigger, mahasiswa, maupun hunter yang ingin mengulang pola tertentu sebelum hunting.
+Security learner dari Indonesia, fokus di **web application security** dan **bug bounty hunting**. Repository ini adalah arsip riset pribadi dari [PortSwigger Web Security Academy](https://portswigger.net/web-security) — setiap lab ditulis ulang bukan sebagai langkah demi langkah, tapi sebagai **pola serangan** yang bisa dikenali lagi di target nyata.
 
-Bahasa yang dipakai Bahasa Indonesia, dengan istilah teknis tetap dalam Bahasa Inggris agar mudah dicocokkan dengan materi aslinya. Kalau ada bagian yang membingungkan atau keliru, silakan buka *issue* — koreksi sangat dihargai.
+Fokus riset: autentikasi & sesi, kontrol akses, keamanan API, dan server-side vulnerabilities.
 
-> Catatan ini untuk tujuan belajar dan pengujian yang sah. Gunakan hanya pada sistem yang kamu miliki atau yang secara eksplisit mengizinkan pengujian, seperti lab dan program bug bounty dalam scope-nya.
+## `~$ cat approach.md`
 
----
+Lab yang selesai tidak otomatis jadi skill. Yang membuat catatan ini berbeda:
 
-## Cara Membaca Catatan Ini
+- **Root cause dulu, payload belakangan** — kenapa celahnya ada, asumsi apa yang salah di sisi server.
+- **Lab singkat, real-world dalam** — penyelesaian lab diringkas; bagian terbesar adalah bagaimana celah ini muncul di aplikasi nyata dan bagaimana mencarinya.
+- **Bukti yang bersih** — pembuktian diutamakan memakai akun dan data sendiri, sesuai scope program.
+- **Checklist yang bisa dipakai ulang** — setiap writeup ditutup ringkasan cepat untuk dibuka lagi sebelum hunting atau report.
 
-Setiap writeup mengikuti struktur yang sama, supaya gampang dibuka lagi pas hunting:
+## `~$ ls featured/`
 
-| Bagian | Isi |
+Writeup pilihan untuk mulai membaca:
+
+| Writeup | Kenapa menarik |
 |---|---|
-| **Inti** | Satu kalimat yang merangkum celahnya |
-| **Lab** | Penyelesaian lab, singkat dan langsung ke payload |
-| **Di dunia nyata** | Bagaimana celah ini muncul di aplikasi beneran, dan kenapa filter aslinya lebih ketat |
-| **Hunting** | Langkah mencari celah ini di target nyata, dari tanda-tanda sampai bukti |
-| **Checklist** | Ringkasan cepat yang bisa dicek ulang sebelum report |
+| [SSRF — Whitelist Filter Bypass](SSRF/SSRF-with-whitelist-based-input-filter.md) | Parser differential: validator dan fetcher membaca URL yang sama secara berbeda |
+| [JWT — Algorithm Confusion](JWT-Attack/jwt-07-algorithm-confusion.md) | RS256 dipaksa jadi HS256, public key berubah jadi signing key |
+| [API — Mass Assignment](API-TESTING/Exploiting-a-Mass-Assignment-Vulnerability.md) | Field tersembunyi di request mengubah privilege akun |
+| [CSRF — SameSite Strict Bypass](CSRF/samesite-strict-bypass-client-side-redirect.md) | Client-side redirect memutarbalikkan perlindungan SameSite |
 
----
-
-## Fokus Pembelajaran
-
-- **Autentikasi dan sesi** — JWT, OAuth, serta alur reset password
-- **Kontrol akses** — otorisasi, IDOR, dan celah logika bisnis
-- **Server-side** — SSRF, host header attacks, dan cache poisoning
-- **Keamanan API** — mass assignment, parameter pollution, dan endpoint tersembunyi
-- **GraphQL** — query introspection dan kebocoran field
-- **Injeksi** — validasi input dan filter bypass
-
----
-
-## Indeks Catatan
+## `~$ ls notes/`
 
 <details>
 <summary><strong>Serangan JWT</strong> — 8 lab</summary>
@@ -143,29 +129,35 @@ Catatan pendukung: [Ringkasan JWT](JWT-Attack/jwt-summary.md) · [Penyalahgunaan
 
 </details>
 
----
 
-## Metodologi
+## `~$ cat structure.md`
 
-Setiap writeup mengikuti alur yang sama agar mudah dibandingkan dan dipelajari kembali:
+```
+WebAcademy/
+├── API-TESTING/          # Parameter pollution, mass assignment, hidden endpoints
+├── Business-Logic/       # Celah logika bisnis & alur aplikasi
+├── CSRF/                 # Cross-site request forgery & SameSite bypass
+├── GraphQL/              # Introspection & kebocoran field privat
+├── Host-Header/          # Password reset poisoning, routing SSRF, cache poisoning
+├── JWT-Attack/           # Alg confusion, JWK/JKU injection, kid traversal
+├── OAuth/                # Celah alur OAuth & OpenID
+├── SSRF/                 # Blacklist & whitelist filter bypass
+├── Web-Cache-Deception/  # Cache normalization & path mapping
+├── LICENSE
+└── README.md             # File ini — indeks utama
+```
 
-1. **Identifikasi** — tentukan titik input dan perilaku aplikasi yang mencurigakan.
-2. **Analisis** — pahami akar masalah dan asumsi yang salah di sisi server.
-3. **Pembuktian** — buktikan dampaknya dengan cara paling bersih, utamakan akun dan data milik sendiri.
-4. **Perbaikan** — rumuskan kontrol defensif yang menghilangkan akar masalah.
+## `~$ cat methodology.md`
 
-Penekanan ada pada penalaran dan pola yang dapat dipakai ulang saat hunting, bukan tangkapan layar langkah demi langkah.
+Setiap writeup mengikuti struktur yang sama:
 
----
+1. **Inti** — satu kalimat yang merangkum celahnya.
+2. **Lab** — penyelesaian singkat, langsung ke payload dan alasan kenapa bekerja.
+3. **Di dunia nyata** — bagaimana celah ini muncul di aplikasi beneran, dan kenapa pertahanan aslinya lebih ketat dari lab.
+4. **Hunting** — tanda-tanda, parameter, dan langkah mencari celah ini di target nyata.
+5. **Checklist** — ringkasan cepat sebelum report.
 
-## Tools
-
-- **Burp Suite** — Repeater, Intruder, dan Collaborator
-- **Browser DevTools** — inspeksi request dan penyimpanan sisi klien
-- **JWT tooling** — decoding, signing, dan wordlist kustom
-- **GraphQL** — query introspeksi dan eksplorasi schema
-
----
+Tools yang dipakai: **Burp Suite** (Repeater, Intruder, Collaborator), Browser DevTools, dan JWT tooling.
 
 ## Referensi
 
@@ -173,7 +165,11 @@ Penekanan ada pada penalaran dan pola yang dapat dipakai ulang saat hunting, buk
 - [Web Security Academy Learning Paths](https://portswigger.net/web-security/learning-paths)
 - [Burp Suite Documentation](https://portswigger.net/burp/documentation)
 
----
+## Disclaimer
+
+Catatan ini untuk tujuan belajar dan pengujian yang sah. Gunakan hanya pada sistem yang kamu miliki atau yang secara eksplisit mengizinkan pengujian — lab, CTF, dan program bug bounty dalam scope-nya.
+
+Koreksi dan diskusi sangat dihargai — silakan buka *issue*.
 
 ## Lisensi
 
